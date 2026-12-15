@@ -102,3 +102,9 @@ class Release(unittest.TestCase):
         self.check_money(client,144494,497724.5777777778)
         p.reload()
         expect(p.locator('#mainprice')).to_have_text('$180 494')
+        scenarios = """() => Array.from({length:16}, (_,i) => {
+          if (!(i&3)) return null;
+          const r=calculate({solar:!!(i&1),battery:!!(i&2),ems:!!(i&4),dg:!!(i&8)});
+          return [r.cost,r.saving,r.net,r.payback,r.npv].map(x=>Number.isFinite(x)?x:null);
+        })"""
+        self.assertEqual(client.evaluate(scenarios), p.evaluate(scenarios))
